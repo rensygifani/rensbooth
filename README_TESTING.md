@@ -17,8 +17,8 @@ Karena memakai arsitektur MVVM, seluruh **business logic dan state aplikasi terp
 
 | File | Jenis Test | Yang Diuji | Jumlah Test Case |
 |---|---|---|---|
-| `test/camera_viewmodel_test.dart` | Unit test | State & logika kalkulasi `CameraViewModel` | 9 |
-| `test/frame_viewmodel_test.dart` | Unit test | Validasi input `FrameViewModel.createCustomFrame()` | 6 |
+| `test/camera_viewmodel_test.dart` | Unit test | State & logika kalkulasi `CameraViewModel` | 10 |
+| `test/frame_viewmodel_test.dart` | Unit test | Validasi input `FrameViewModel.createCustomFrame()` | 5 |
 | `test/widget_test.dart` | Widget test | Render `RensBoothApp` & tampilan `SplashPage` | 1 |
 | **Total** | | | **16** |
 
@@ -94,7 +94,7 @@ flutter test test/widget_test.dart
 Seluruh 16 test case berhasil dijalankan dan lolos tanpa error:
 
 ```
-00:05 +16: All tests passed!
+00:06 +16: All tests passed!
 ```
 
 ## Struktur Pengujian
