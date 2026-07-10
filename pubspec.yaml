@@ -1,0 +1,96 @@
+name: rensbooth
+description: RensBooth - Mobile Photobooth Application (MVVM Architecture)
+publish_to: 'none'
+version: 2.1.0+3
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # State & Navigation
+  provider: ^6.1.2
+  equatable: ^2.0.5
+  go_router: ^13.0.0
+  # UI
+  cupertino_icons: ^1.0.6
+  # Icon brand asli (Instagram, TikTok, WhatsApp, dll) untuk tombol share
+  font_awesome_flutter: ^10.7.0
+  # Deteksi wajah on-device (offline) untuk fitur "Cerahkan & Haluskan
+  # Wajah Otomatis" — hanya dipakai untuk cari lokasi wajah, bukan
+  # reshaping/face-swap.
+  google_mlkit_face_detection: ^0.10.0
+  # Camera nyata
+  camera: ^0.10.5+9
+  # Image processing - compositing frame + filter
+  image: ^4.1.7
+  # File & storage
+  path_provider: ^2.1.3
+  # Simpan ke galeri Android/iOS
+  gal: ^1.1.0
+  # Share ke IG/TikTok/WA
+  share_plus: ^9.0.0
+  # QR Code sungguhan
+  qr_flutter: ^4.1.0
+  # Persist history (legacy, masih dipakai untuk migrasi data lama)
+  shared_preferences: ^2.2.3
+  # Local database (riwayat sesi & custom frame, persisten & queryable)
+  sqflite: ^2.3.3
+  path: ^1.9.0
+  # HTTP
+  http: ^1.2.0
+  # Upload foto ke cloud (Supabase Storage) supaya bisa dibuka lewat
+  # QR code dari HP lain
+  supabase_flutter: ^2.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+  # Buat generate app icon (launcher icon) ke semua ukuran Android/iOS
+  # sekaligus dari 1 file PNG sumber — lihat konfigurasi
+  # flutter_launcher_icons di bawah & assets/icon/app_icon.png.
+  flutter_launcher_icons: ^0.13.1
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/frames/
+  # Poppins dulu dimuat lewat package google_fonts, yang men-download
+  # font dari internet saat pertama kali dipakai — ini diam-diam
+  # melanggar janji "Offline Mode" kalau HP belum pernah online sama
+  # sekali. Sekarang file font-nya dibundel langsung di aset app,
+  # jadi 100% jalan tanpa internet dari awal (dipakai juga untuk
+  # caption nama/tanggal di hasil foto, lihat renderCaptionOverlayPng).
+  fonts:
+    - family: Poppins
+      fonts:
+        - asset: assets/fonts/Poppins-Light.ttf
+          weight: 300
+        - asset: assets/fonts/Poppins-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Poppins-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Poppins-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Poppins-Bold.ttf
+          weight: 700
+
+# ============================================================
+# 🖼 APP ICON (logo di launcher HP & yang muncul di share sheet)
+# ============================================================
+# assets/icon/app_icon.png SAAT INI MASIH PLACEHOLDER buatan saya
+# (siluet kamera di gradasi warna brand kamu) — BUKAN logo asli
+# RensBooth, karena saya tidak punya file desain logo asli kamu.
+# Begitu kamu punya logo asli (PNG persegi, minimal 1024x1024, boleh
+# ada background), ganti file assets/icon/app_icon.png dengan itu,
+# lalu jalankan:
+#     flutter pub get
+#     flutter pub run flutter_launcher_icons
+# Perintah itu otomatis generate ulang semua ukuran icon Android & iOS
+# dari 1 file itu — tidak perlu ganti manual satu-satu.
+flutter_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/app_icon.png"
